@@ -77,6 +77,7 @@ public class jumpAmbData : MonoBehaviour
 
             mCameraMgr.moveFlag = false;
             button.interactable = false;
+            mMain.editRailOrAmbFlag = true;
 
             inputField.Select();
         }
@@ -162,6 +163,7 @@ public class jumpAmbData : MonoBehaviour
                 dialogObject = null;
                 mCameraMgr.moveFlag = true;
                 button.interactable = true;
+                mMain.editRailOrAmbFlag = false;
 
                 GameObject ambObj = mMain.mAMBMgr.ambObjList[intVal][intIndex];
                 JointMdl ambObjJointMdl = ambObj.GetComponent<JointMdl>();
@@ -236,5 +238,6 @@ public class jumpAmbData : MonoBehaviour
         dialogObject = null;
         mCameraMgr.moveFlag = true;
         button.interactable = true;
+        mMain.editRailOrAmbFlag = false;
     }
 }

@@ -72,6 +72,7 @@ public class editRailData : MonoBehaviour
         string dialogPath = "dialogPrefab/editRailPanel";
         try
         {
+            mMain.editRailOrAmbFlag = true;
             DefaultPanel.gameObject.SetActive(false);
             dialogObject = (UnityEngine.Object.Instantiate(Resources.Load(dialogPath)) as GameObject);
             dialogObject.name = dialogObject.name.Replace("(Clone)", "");
@@ -271,6 +272,8 @@ public class editRailData : MonoBehaviour
                 dialogObject = null;
                 DefaultPanel.gameObject.SetActive(true);
                 mCameraMgr.moveFlag = true;
+                mMain.loadingFlag = true;
+                mMain.editRailOrAmbFlag = false;
 
                 using (var fileStream = File.Open(reloadFilePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
                 {
@@ -329,6 +332,8 @@ public class editRailData : MonoBehaviour
                 dialogObject = null;
                 DefaultPanel.gameObject.SetActive(true);
                 mCameraMgr.moveFlag = true;
+                mMain.loadingFlag = true;
+                mMain.editRailOrAmbFlag = false;
 
                 mMain.mFileReadMgr.xlsxRead(mMain, reloadFilePath, mMain.railFlag, mMain.ambFlag, true);
             }
@@ -357,5 +362,6 @@ public class editRailData : MonoBehaviour
         dialogObject = null;
         DefaultPanel.gameObject.SetActive(true);
         mCameraMgr.moveFlag = true;
+        mMain.editRailOrAmbFlag = false;
     }
 }

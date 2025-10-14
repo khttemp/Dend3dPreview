@@ -37,6 +37,7 @@ namespace MainClass
         public int defaultOfdIndex = 1;
         public bool readFileFlag = false;
         public bool loadingFlag = false;
+        public bool editRailOrAmbFlag = false;
 
         Transform CanvasTr;
         Transform DefaultPanel;
@@ -102,6 +103,10 @@ namespace MainClass
                 return;
             }
             if (loadingFlag)
+            {
+                return;
+            }
+            if (editRailOrAmbFlag)
             {
                 return;
             }

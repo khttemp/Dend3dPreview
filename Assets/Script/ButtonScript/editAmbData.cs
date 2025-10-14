@@ -79,6 +79,7 @@ public class editAmbData : MonoBehaviour
         string dialogPath = "dialogPrefab/editAmbPanel";
         try
         {
+            mMain.editRailOrAmbFlag = true;
             DefaultPanel.gameObject.SetActive(false);
             dialogObject = (UnityEngine.Object.Instantiate(Resources.Load(dialogPath)) as GameObject);
             dialogObject.name = dialogObject.name.Replace("(Clone)", "");
@@ -373,6 +374,8 @@ public class editAmbData : MonoBehaviour
                 dialogObject = null;
                 DefaultPanel.gameObject.SetActive(true);
                 mCameraMgr.moveFlag = true;
+                mMain.loadingFlag = true;
+                mMain.editRailOrAmbFlag = false;
 
                 using (var fileStream = File.Open(reloadFilePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
                 {
@@ -457,6 +460,8 @@ public class editAmbData : MonoBehaviour
                 dialogObject = null;
                 DefaultPanel.gameObject.SetActive(true);
                 mCameraMgr.moveFlag = true;
+                mMain.loadingFlag = true;
+                mMain.editRailOrAmbFlag = false;
 
                 mMain.mFileReadMgr.xlsxRead(mMain, reloadFilePath, false, true, true);
             }
@@ -498,5 +503,6 @@ public class editAmbData : MonoBehaviour
         dialogObject = null;
         DefaultPanel.gameObject.SetActive(true);
         mCameraMgr.moveFlag = true;
+        mMain.editRailOrAmbFlag = false;
     }
 }
