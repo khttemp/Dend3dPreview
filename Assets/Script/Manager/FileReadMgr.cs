@@ -42,8 +42,7 @@ namespace FileReadMgrClass
             OpenFileDialog ofd = new OpenFileDialog();
             ofd.InitialDirectory = mMain.defaultPath;
             ofd.FilterIndex = mMain.defaultOfdIndex;
-            ofd.Filter =  "stagedata files (*.txt, *.xlsx)|*.txt;*.xlsx";
-            //ofd.Filter =  "stagedata files (*.txt, *.xlsx)|*.txt;*.xlsx|RS stagedata (RAIL*.BIN, *.xlsx)|*.BIN;*.xlsx";
+            ofd.Filter =  "stagedata files (*.txt, *.xlsx)|*.txt;*.xlsx|RS stagedata (RAIL*.BIN, *.xlsx)|*.BIN;*.xlsx";
             
             if (ofd.ShowDialog() == DialogResult.OK)
             {

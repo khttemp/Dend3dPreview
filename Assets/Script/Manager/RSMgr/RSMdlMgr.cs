@@ -10,6 +10,9 @@ namespace RSMdlMgrClass
     {
         public string[] model_array = {
             "MEI_2Rail_150.smf",
+            "MEI_2Rail_100.smf",
+            "MEI_2Rail_50.smf",
+            "MEI_2Rail_25_Humikiri.smf",
             "MEI_1Rail_100.smf",
             "MEI_1Rail_50.smf",
             "MEI_1Rail_25.smf",
@@ -18,6 +21,9 @@ namespace RSMdlMgrClass
 
         public string[] rail_model_array = {
             "MEI_2Rail_150.smf",
+            "MEI_2Rail_100.smf",
+            "MEI_2Rail_50.smf",
+            "MEI_2Rail_25_Humikiri.smf",
             "MEI_1Rail_100.smf",
             "MEI_1Rail_50.smf",
             "MEI_1Rail_25.smf",

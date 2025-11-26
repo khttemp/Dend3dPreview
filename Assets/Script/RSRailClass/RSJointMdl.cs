@@ -90,9 +90,9 @@ namespace RSJointMdlClass
 
         public Vector3 getNormalizeAngle(Vector3 vec)
         {
-            vec.x = Mathf.Floor(vec.x * 65536 / 360.0f) * 360 / 65536.0f;
-            vec.y = Mathf.Floor(vec.y * 65536 / 360.0f) * 360 / 65536.0f;
-            vec.z = Mathf.Floor(vec.z * 65536 / 360.0f) * 360 / 65536.0f;
+            vec.x = (int)(vec.x * 65536 / 360.0f) * 360 / 65536.0f;
+            vec.y = (int)(vec.y * 65536 / 360.0f) * 360 / 65536.0f;
+            vec.z = (int)(vec.z * 65536 / 360.0f) * 360 / 65536.0f;
             return vec;
         }
 
@@ -101,7 +101,6 @@ namespace RSJointMdlClass
             UpdateJointScale();
             this.One_Dir = this.JointDir / (float)(this.JointList.Length - 1);
             this.One_Dir = getNormalizeAngle(this.One_Dir);
-            Debug.Log(this.One_Dir.x + ", " + this.One_Dir.y + ", " + this.One_Dir.z);
             this.One_Qua = Quaternion.Euler(this.One_Dir);
             for (int i = 0; i < this.JointList.Length - 1; i++)
             {
