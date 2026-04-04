@@ -206,6 +206,7 @@ namespace CameraMgrClass
                 "DOWN_KEY",
                 "MOUSE_WHEEL_FLAG",
                 "MODEL_DISPLAY_MODE",
+                "EDIT_SAVE_MODE",
                 "ALL_DEBUG",
                 "DEBUG"
             };
@@ -222,6 +223,7 @@ namespace CameraMgrClass
                 {"DOWN_KEY", keyConfigList[5]},
                 {"MOUSE_WHEEL_FLAG", keyConfigList[6]},
                 {"MODEL_DISPLAY_MODE", "0"},
+                {"EDIT_SAVE_MODE", "1"},
                 {"ALL_DEBUG", "0"},
                 {"DEBUG", "0"}
             };
@@ -256,6 +258,8 @@ namespace CameraMgrClass
             bool upFindFlag = false;
             bool downFindFlag = false;
             bool mouseWheelFindFlag = false;
+            bool modelDisplayFindFlag = false;
+            bool editSaveFindFlag = false;
             for (int i = 0; i < array.Length; i++)
             {
                 if (array[i].Contains("="))
@@ -367,7 +371,13 @@ namespace CameraMgrClass
                         }
                         else if (collection[0].Equals("MODEL_DISPLAY_MODE"))
                         {
+                            modelDisplayFindFlag = true;
                             mMain.modelDisplayMode = System.Convert.ToInt32(collection[1]);
+                        }
+                        else if (collection[0].Equals("EDIT_SAVE_MODE"))
+                        {
+                            editSaveFindFlag = true;
+                            mMain.editModeFlag = System.Convert.ToBoolean(System.Convert.ToInt32(collection[1]));
                         }
                         else if (collection[0].Equals("ALL_DEBUG"))
                         {
@@ -425,6 +435,15 @@ namespace CameraMgrClass
             if (!mouseWheelFindFlag)
             {
                 WriteIniFile(fi, "MOUSE_WHEEL_FLAG", dict["MOUSE_WHEEL_FLAG"]);
+            }
+            if (!modelDisplayFindFlag)
+            {
+                WriteIniFile(fi, "MODEL_DISPLAY_MODE", dict["MODEL_DISPLAY_MODE"]);
+            }
+            if (!editSaveFindFlag)
+            {
+                WriteIniFile(fi, "EDIT_SAVE_MODE", dict["EDIT_SAVE_MODE"]);
+                mMain.editModeFlag = System.Convert.ToBoolean(System.Convert.ToInt32(dict["EDIT_SAVE_MODE"]));
             }
             if (!allDebugFlag)
             {

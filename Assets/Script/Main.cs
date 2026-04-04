@@ -28,7 +28,7 @@ namespace MainClass
         public RSRailMgr mRSRailMgr;
         public string defaultPath = System.Environment.GetFolderPath(System.Environment.SpecialFolder.Desktop);
         public string openFilename;
-        public bool editModeFlag;
+        public bool editModeFlag = true;
         public bool railFlag;
         public bool ambFlag;
         public int excelRailFirstRowNum;
@@ -77,7 +77,6 @@ namespace MainClass
             openRailOnlyAmbButton = DefaultPanel.Find("openRailOnlyAmbButton").GetComponent<UnityButton>();
             jumpRailButton = DefaultPanel.Find("jumpRailButton").GetComponent<UnityButton>();
             jumpAmbButton = DefaultPanel.Find("jumpAmbButton").GetComponent<UnityButton>();
-            editModeFlag = true;
             editRailButton = DefaultPanel.Find("editRailButton").GetComponent<UnityButton>();
             editAmbButton = DefaultPanel.Find("editAmbButton").GetComponent<UnityButton>();
             readFileInputField = DefaultPanel.Find("ReadFileInputField").GetComponent<InputField>();
