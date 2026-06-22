@@ -182,10 +182,12 @@ namespace RailMgrClass
             railMdl.railTransformList = new Transform[railMdl.railCnt, railObjJointMdl.JointList.Length];
             railMdl.prevRail = new List<List<int[]>>();
             railMdl.nextRail = new List<List<int[]>>();
+            railMdl.adjustPrevCheckList = new List<bool>();
             for (int i = 0; i < railMdl.railCnt; i++)
             {
                 railMdl.prevRail.Add(new List<int[]>());
                 railMdl.nextRail.Add(new List<int[]>());
+                railMdl.adjustPrevCheckList.Add(true);
             }
             for (int i = 0; i < railMdl.railCnt; i++)
 		    {
@@ -293,7 +295,7 @@ namespace RailMgrClass
             }
         }
 
-        public bool RailLineChk(int now, int rail_data_index, int bone_index, int prev, Main mMain, bool flag=false)
+        public bool RailLineChk(int now, int rail_data_index, int bone_index, int prev, Main mMain, bool nextCheckFlag=false)
         {
             RailMdl railMdl = railObjList[now].GetComponent<RailMdl>();
             railMdl.railCheck = true;
@@ -320,6 +322,14 @@ namespace RailMgrClass
                 JointMdl prevJointMdl = prevRailObj.GetComponent<JointMdl>();
                 RailMdl prevRailMdl = prevRailObj.GetComponent<RailMdl>();
                 prevRailMdl.railCheck = true;
+                if (!nextCheckFlag) {
+                    if (prevRailMdl.transform.position.x == 0.0f
+                        && prevRailMdl.transform.position.y == 0.0f
+                        && prevRailMdl.transform.position.z == 0.0f)
+                    {
+                        railMdl.adjustPrevCheckList[j] = false;
+                    }
+                }
                 for (int k = 0; k < prevJointMdl.JointList.Length - 1; k++)
                 {
                     for (int l = 0; l < prevRailMdl.railCnt; l++)
@@ -346,7 +356,7 @@ namespace RailMgrClass
                             {
                                 if (mMain.isAllDebug || mMain.isDebug)
                                 {
-                                    DebugHitRail(now, prev, now_r, r, rNext, flag, hitpos);
+                                    DebugHitRail(now, prev, now_r, r, rNext, nextCheckFlag, hitpos);
                                 }
                                 bool sameFlag = false;
 
@@ -480,10 +490,15 @@ namespace RailMgrClass
                         {
                             continue;
                         }
+
                         if (r.r[j].next.rail >= mMain.mStageTblMgr.RailList.Length)
                         {
                             mMain.DebugError("レールNo." + i + "の次のレール指定が不正(" + r.r[j].next.rail + ", " + r.r[j].next.no + ")");
                             isError = true;
+                            continue;
+                        }
+                        if (railMdl.nextRail[j].Count > 0)
+                        {
                             continue;
                         }
                         bool result = RailLineChk(r.r[j].next.rail, j, r.r[j].next.no % 100, i, mMain, true);
@@ -505,35 +520,27 @@ namespace RailMgrClass
                     RailMdl railMdl = railObj.GetComponent<RailMdl>();
                     for (int j = 0; j < r.r.Length; j++)
                     {
-                        if (railMdl.nextRail.Count <= j)
+                        if (r.r[j].next.rail >= 0 && r.r[j].next.rail < mMain.mStageTblMgr.RailList.Length)
                         {
-                            isCheckError = true;
-                            mMain.DebugWarning("レールNo." + i + "の" + j * 100 + "側は、Nextレールが繋がっていません");
-                        }
-                        else
-                        {
-                            if (r.r[j].next.rail >= 0 && r.r[j].next.rail < mMain.mStageTblMgr.RailList.Length && railMdl.nextRail.Count > j)
+                            if (railMdl.nextRail[j].Count == 0)
                             {
-                                if (railMdl.nextRail[j].Count == 0)
-                                {
-                                    isCheckError = true;
-                                    mMain.DebugWarning("レールNo." + i + "の" + j * 100 + "側は、Nextレールが繋がっていません");
-                                }
+                                isCheckError = true;
+                                mMain.DebugWarning("レールNo." + i + "の" + j * 100 + "側は、Nextレール(" + r.r[j].next.rail + ", " + r.r[j].next.no + ")と物理的に繋がっていません");
                             }
                         }
-                        if (railMdl.prevRail.Count <= j)
+
+                        if (r.r[j].prev.rail >= 0 && r.r[j].prev.rail < mMain.mStageTblMgr.RailList.Length - 1)
                         {
-                            isCheckError = true;
-                            mMain.DebugWarning("レールNo." + i + "の" + j * 100 + "側は、prevレールが繋がっていません");
-                        }
-                        else
-                        {
-                            if (r.r[j].prev.rail >= 0 && r.r[j].prev.rail < mMain.mStageTblMgr.RailList.Length - 1)
+                            if (railMdl.prevRail[j].Count == 0)
                             {
-                                if (railMdl.prevRail[j].Count == 0)
+                                isCheckError = true;
+                                if (!railMdl.adjustPrevCheckList[j])
                                 {
-                                    isCheckError = true;
-                                    mMain.DebugWarning("レールNo." + i + "の" + j * 100 + "側は、prevレールが繋がっていません");
+                                    mMain.DebugWarning("レールNo." + i + "の" + j * 100 + "側は、prevレール(" + r.r[j].prev.rail + ", " + r.r[j].prev.no + ")が初期化状態のため、繋がっていません");
+                                }
+                                else
+                                {
+                                    mMain.DebugWarning("レールNo." + i + "の" + j * 100 + "側は、prevレール(" + r.r[j].prev.rail + ", " + r.r[j].prev.no + ")と物理的に繋がっていません");
                                 }
                             }
                         }

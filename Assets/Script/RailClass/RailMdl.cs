@@ -21,5 +21,6 @@ namespace RailMdlClass
         public Transform[] railKasenMdlEndPosList;
         public List<List<int[]>> prevRail;
         public List<List<int[]>> nextRail;
+        public List<bool> adjustPrevCheckList;
     }
 }
